@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carlos Arévalo · Diseñador Gráfico</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f5f5f7;--ink:#1d1d1f;--mut:#6e6e73;--line:#d2d2d7;--sun:#f2b632;--red:#8b2a30;--nav:rgba(255,255,255,.78);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--bg2:#161617;--ink:#f5f5f7;--mut:#a1a1a6;--line:#3a3a3c;--red:#e57a80;--nav:rgba(22,22,23,.78);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--bg2:#161617;--ink:#f5f5f7;--mut:#a1a1a6;--line:#3a3a3c;--red:#e57a80;--nav:rgba(22,22,23,.78);color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 1.06rem/1.6 Inter,-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.05;font-weight:700}
+a{color:inherit}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.nb{max-width:1080px;margin:auto;height:52px;padding:0 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nb b{font-weight:600;font-size:.95rem;letter-spacing:-.01em;white-space:nowrap}
+.nl{display:flex;gap:1.6rem;align-items:center}
+.nl a{text-decoration:none;font-size:.82rem;color:var(--mut);transition:color .25s}
+.nl a:hover,.nl a.on{color:var(--ink)}
+.nl a.on{font-weight:600}
+#tg{border:0;background:none;color:var(--mut);cursor:pointer;font-size:1rem;padding:.2rem}
+#tg:hover{color:var(--ink)}
+.chips{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:15;display:flex;gap:.5rem;overflow-x:auto;padding:.7rem 1.2rem;background:var(--nav);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);scrollbar-width:none;justify-content:safe center}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:.8rem;padding:.38rem .95rem;border-radius:99px;background:var(--bg2);color:var(--mut);transition:.25s}
+.chips a:hover{color:var(--ink)}
+.chips a.on{background:var(--ink);color:var(--bg)}
+.w{max-width:1080px;margin:auto;padding:0 1.2rem}
+section{scroll-margin-top:60px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:4rem;align-items:center;padding:6rem 0 5rem}
+#datos{overflow-x:clip}
+.hero{position:relative;isolation:isolate}
+#fx{position:absolute;top:-3rem;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+#fx canvas{display:block}
+.hint{display:block;margin-top:1.6rem;font-size:.82rem;color:var(--mut)}
+.pdf{display:inline-block;margin-top:1rem;font-size:.95rem;color:var(--red);text-decoration:none}.pdf:hover{text-decoration:underline}
+.eb{font-size:.95rem;font-weight:600;color:var(--red);margin-bottom:1rem;display:block}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem)}
+.hero h1 span{color:var(--mut)}
+.sub{font-size:clamp(1.15rem,2.2vw,1.45rem);color:var(--mut);margin:1.4rem 0 2rem;max-width:30ch;line-height:1.35;letter-spacing:-.01em}
+.btn{display:inline-block;padding:.72rem 1.4rem;border-radius:99px;font-size:.95rem;font-weight:500;text-decoration:none;transition:.25s;border:0;cursor:pointer;font-family:inherit}
+.bp{background:var(--ink);color:var(--bg)}.bp:hover{opacity:.82}
+.bs{color:var(--red)}.bs:hover{text-decoration:underline}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:32px;display:block}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.bx{background:var(--bg2);border-radius:28px;padding:2rem;grid-column:span 2;transition:transform .4s}
+.bx:hover{transform:scale(1.015)}
+.bx.l{grid-column:span 3}.bx.f{grid-column:span 6}
+.bx small{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:.8rem}
+.bx h3{font-size:1.6rem;letter-spacing:-.025em;margin-bottom:.5rem}
+.bx p{margin:0;color:var(--mut)}
+.tg{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.tg span{background:var(--bg);padding:.35rem .9rem;border-radius:99px;font-size:.88rem}
+.sh{text-align:center;padding:8rem 0 2.5rem}
+.sh h2{font-size:clamp(2.4rem,6vw,4.2rem)}
+.sh p{color:var(--mut);font-size:1.25rem;margin:1rem auto 0;max-width:34ch;line-height:1.35}
+.pj{padding:6rem 0 2rem;border-top:1px solid var(--line)}
+.pj:first-of-type{border-top:0}
+.ph2{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.ph2 div{max-width:54ch}
+.pj h3{font-size:clamp(2rem,5vw,3.2rem);margin:.3rem 0 .8rem}
+.pj p{margin:0;color:var(--mut);font-size:1.1rem}
+.tl{font-size:.85rem;color:var(--mut);padding:.45rem 1rem;border:1px solid var(--line);border-radius:99px}
+.gl{column-gap:1rem}
+.gl figure{margin:0 0 1rem;break-inside:avoid;border-radius:22px;overflow:hidden;background:var(--bg2);cursor:zoom-in}
+.gl img{width:100%;height:auto;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gl figure:hover img{transform:scale(1.04)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.v{opacity:1;transform:none}
+.hg{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.ht{background:var(--bg2);border-radius:28px;overflow:hidden;transition:transform .4s}
+.ht:hover{transform:translateY(-6px)}
+.ht .im{aspect-ratio:4/5;overflow:hidden}
+.ht img,.ht svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.ht:hover img{transform:scale(1.05)}
+.ht div.tx{padding:1.5rem 1.6rem 1.8rem}
+.ht h3{font-size:1.6rem;margin-bottom:.4rem}.ht p{margin:0;color:var(--mut);font-size:.98rem}
+.ct{background:var(--bg2);border-radius:36px;padding:4.5rem 2rem;text-align:center;margin:8rem 0 4rem}
+.ct h2{font-size:clamp(2.2rem,5.5vw,3.8rem)}
+.ct p{color:var(--mut);font-size:1.2rem;margin:1rem auto 2rem;max-width:32ch}
+.cl{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-bottom:2.5rem}
+.cl a{background:var(--bg);padding:.8rem 1.4rem;border-radius:99px;text-decoration:none;font-weight:500;font-size:.95rem;transition:.25s}
+.cl a:hover{background:var(--ink);color:var(--bg)}
+form{display:grid;gap:.7rem;max-width:460px;margin:auto;text-align:left}
+input,textarea{width:100%;padding:.9rem 1.1rem;border-radius:16px;border:1px solid transparent;background:var(--bg);color:var(--ink);font:inherit;font-size:.98rem}
+input:focus,textarea:focus{outline:0;border-color:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 35%,transparent)}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:0 1rem 3rem}
+#lb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:2rem}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:14px}
+#lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;width:2.8rem;height:2.8rem;border-radius:50%;font-size:1.3rem;cursor:pointer}
+#lb button:hover{background:rgba(255,255,255,.3)}
+#lx{top:1.2rem;right:1.2rem}#lp{left:1rem;top:50%}#ln{right:1rem;top:50%}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:2.5rem;padding:3rem 0}.ph{order:-1;max-width:340px}.bx,.bx.l{grid-column:span 6}.hg{grid-template-columns:1fr}.ht .im{aspect-ratio:4/3}.nl{gap:1rem}.nb b{display:none}.nb{justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="nb"><b>Carlos Arévalo</b>
+<div class="nl"><a href="#datos">Datos generales</a><a href="#proyectos">Proyectos</a><a href="#hobbies">Hobbies</a><a href="#contacto">Contacto</a><button id="tg" aria-label="Cambiar entre modo claro y oscuro">◐</button></div></div></nav>
+
+<div class="w">
+<section id="datos">
+<div class="hero">
+<div id="fx" aria-hidden="true"></div>
+<div><span class="eb">Diseñador Gráfico</span>
+<h1>Carlos Eduardo<br>Arévalo Salgado. <span>Ilustración hecha a mano.</span></h1>
+<p class="sub">Diseño con ilustración artesanal y animada, y trabajo codo a codo con artistas.</p>
+<a class="btn bp" href="#proyectos">Ver proyectos</a> <a class="btn bs" href="#contacto">Contacto ›</a>
+<span class="hint">Mueve el cursor y haz clic: las semillas de la vida florecen.</span></div>
+<div class="ph"><img src="images/me.jpg" alt="Retrato de Carlos Arévalo"></div>
+</div>
+<div class="bento rv">
+<div class="bx l"><small>Formación</small><h3>Diseño Gráfico</h3><p>Universidad del Azuay, Cuenca, Ecuador.</p></div>
+<div class="bx l"><small>Sobre mí</small><h3>Música, fútbol y conciertos.</h3><p>Canto, escribo canciones y llevo ese ritmo a cada pieza que diseño.</p></div>
+<div class="bx"><small>Herramientas</small><h3>Adobe</h3><div class="tg"><span>Illustrator</span><span>Photoshop</span><span>InDesign</span><span>Lightroom</span></div></div>
+<div class="bx"><small>Especialidad</small><h3>Ilustración</h3><div class="tg"><span>Artesanal</span><span>Animada</span><span>Edición fotográfica</span></div></div>
+<div class="bx"><small>Áreas</small><h3>Diseño</h3><div class="tg"><span>Identidad de marca</span><span>Editorial</span><span>Cartelería</span><span>Tipografía</span></div></div>
+</div>
+</section>
+
+<section id="proyectos">
+<div class="sh"><h2>Proyectos.</h2><p>Cada trabajo, completo. Desplázate o salta a cualquiera.</p></div>
+</section>
+</div>
+<div class="chips" id="chips" aria-label="Categorías de proyectos"></div>
+<div class="w" id="pjs"></div>
+
+<div class="w">
+<section id="hobbies">
+<div class="sh"><h2>Hobbies.</h2><p>Lo que me inspira fuera de la pantalla.</p></div>
+<div class="hg rv">
+<div class="ht"><div class="im"><img loading="lazy" src="images/mus.jpg" alt="Carlos, cantante y compositor"></div><div class="tx"><h3>Música</h3><p>Canto y escribo canciones. Mi forma de contar historias con sonido.</p></div></div>
+<div class="ht"><div class="im"><img loading="lazy" src="images/fut.jpg" alt="Retrato ilustrado de Alberto Spencer"></div><div class="tx"><h3>Fútbol</h3><p>Jugarlo o verlo, me encanta. Hasta lo llevé al diseño con un homenaje a Alberto Spencer.</p></div></div>
+<div class="ht"><div class="im"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Luces de escenario"><rect width="400" height="500" fill="#1d1d1f"/><g fill="#f2b632"><path d="M70 0L10 500h120z" opacity=".5"/><path d="M200 0l-70 500h140z" opacity=".75"/><path d="M330 0l-60 500h120z" opacity=".5"/></g><path d="M0 500v-70q50-22 100 0t100 0 100 0 100 0v70z" fill="#000"/></svg></div><div class="tx"><h3>Conciertos</h3><p>Las luces, el público y la energía en vivo: mi mayor fuente de inspiración.</p></div></div>
+</div>
+</section>
+
+<section id="contacto" class="ct rv">
+<h2>Hablemos.</h2><p>¿Tienes un proyecto, una banda o una idea? Cuéntame.</p>
+<div class="cl"><a href="mailto:marlonelwey10@gmail.com">marlonelwey10@gmail.com</a><a href="tel:+593988686688">0988 686 688</a><a href="https://wa.me/593988686688" target="_blank" rel="noopener">WhatsApp</a></div>
+<form id="cf"><input name="n" placeholder="Tu nombre" required><input name="e" type="email" placeholder="Tu correo" required><textarea name="m" rows="4" placeholder="Tu mensaje" required></textarea><button class="btn bp" type="submit">Enviar mensaje</button></form>
+</section>
+</div>
+<footer>© 2026 Carlos Eduardo Arévalo Salgado · Universidad del Azuay</footer>
+<div id="lb" role="dialog" aria-label="Imagen ampliada"><img alt=""><button id="lx" aria-label="Cerrar">✕</button><button id="lp" aria-label="Anterior">‹</button><button id="ln" aria-label="Siguiente">›</button></div>
+
+<script>
+var P=[{"id": "guagua", "pdf": "pdf/guagua.pdf", "name": "GUAGUA", "short": "GUAGUA", "cat": "Identidad de marca", "desc": "Cafetería-panadería ecuatoriana donde la guagua de pan es símbolo de vida, memoria y renacimiento. Logo, patrón de la semilla de la vida, paleta, tipografía, empaques, etiquetas y carta.", "tools": "Illustrator · Photoshop · InDesign", "imgs": [["images/guagua_01.jpg", 1100, 825], ["images/guagua_02.jpg", 1100, 825], ["images/guagua_03.jpg", 1100, 688], ["images/guagua_04.jpg", 1100, 825], ["images/guagua_05.jpg", 778, 1100], ["images/guagua_06.jpg", 778, 1100], ["images/guagua_07.jpg", 778, 1100], ["images/guagua_08.jpg", 778, 1100], ["images/guagua_09.jpg", 778, 1100], ["images/guagua_10.jpg", 778, 1100], ["images/guagua_11.jpg", 778, 1100], ["images/guagua_12.jpg", 778, 1100], ["images/guagua_13.jpg", 778, 1100], ["images/guagua_14.jpg", 778, 1100]]}, {"id": "locro", "pdf": "pdf/locro.pdf", "name": "Del barro a la olla", "short": "Del barro a la olla", "cat": "Diseño editorial", "desc": "Libro ilustrado sobre el locro de papas y la memoria familiar, con ilustraciones hechas a mano, historia y receta paso a paso. Editorial Universidad del Azuay.", "tools": "Ilustración · InDesign · Photoshop", "imgs": [["images/locro_01.jpg", 1100, 825], ["images/locro_02.jpg", 1100, 733], ["images/locro_03.jpg", 583, 827], ["images/locro_04.jpg", 583, 827], ["images/locro_05.jpg", 583, 827], ["images/locro_06.jpg", 583, 827], ["images/locro_07.jpg", 583, 827], ["images/locro_08.jpg", 583, 827], ["images/locro_09.jpg", 583, 827], ["images/locro_10.jpg", 583, 827], ["images/locro_11.jpg", 583, 827], ["images/locro_12.jpg", 583, 827], ["images/locro_13.jpg", 583, 827], ["images/locro_14.jpg", 583, 827]]}, {"id": "zaguan", "pdf": "pdf/zaguan.pdf", "name": "Café del Zaguán", "short": "Café del Zaguán", "cat": "Ilustración", "desc": "Serie de afiches ilustrados que se leen en secuencia: “El verdadero aura… y la esencia… del aroma artesanal… es algo que nunca… pasará de moda”.", "tools": "Illustrator · Photoshop", "imgs": [["images/zaguan_01.jpg", 778, 1100], ["images/zaguan_02.jpg", 778, 1100], ["images/zaguan_03.jpg", 778, 1100], ["images/zaguan_04.jpg", 778, 1100], ["images/zaguan_05.jpg", 778, 1100]]}, {"id": "brutalist", "pdf": "pdf/brutalist.pdf", "name": "The Brutalist", "short": "The Brutalist", "cat": "Cartelería", "desc": "Diez carteles que reinterpretan la película con distintos lenguajes visuales: pop, collage, constructivismo ruso, cómic y psicodelia.", "tools": "Photoshop · Illustrator · InDesign", "imgs": [["images/brutalist_01.jpg", 778, 1100], ["images/brutalist_02.jpg", 778, 1100], ["images/brutalist_03.jpg", 778, 1100], ["images/brutalist_04.jpg", 778, 1100], ["images/brutalist_05.jpg", 778, 1100], ["images/brutalist_06.jpg", 778, 1100], ["images/brutalist_07.jpg", 778, 1100], ["images/brutalist_08.jpg", 778, 1100], ["images/brutalist_09.jpg", 778, 1100], ["images/brutalist_10.jpg", 778, 1100]]}, {"id": "spencer", "pdf": "pdf/spencer.pdf", "name": "Alberto Spencer", "short": "Alberto Spencer", "cat": "Editorial", "desc": "Pieza editorial con retrato poligonal y tipografía condensada sobre el goleador ecuatoriano “Cabeza Mágica”.", "tools": "Illustrator · InDesign", "imgs": [["images/spencer_01.jpg", 778, 1100], ["images/spencer_02.jpg", 778, 1100], ["images/spencer_03.jpg", 778, 1100], ["images/spencer_04.jpg", 778, 1100]]}, {"id": "nopal", "pdf": "pdf/nopal.pdf", "name": "NOPAL", "short": "NOPAL", "cat": "Tipografía", "desc": "Alfabeto experimental construido con motivos de calaveras y vegetación, inspirado en el bordado.", "tools": "Illustrator · Photoshop", "imgs": [["images/nopal_01.jpg", 1100, 778]]}, {"id": "ojala", "pdf": "pdf/ojala.pdf", "name": "Ojalá el sol me hablara", "short": "Fotografía", "cat": "Fotografía", "desc": "Composición fotográfica con polaroids sobre la memoria, la nostalgia y el paso del tiempo.", "tools": "Lightroom · Photoshop · InDesign", "imgs": [["images/ojala_01.jpg", 1100, 778], ["images/ojala_02.jpg", 1100, 778], ["images/ojala_03.jpg", 1100, 778]]}];
+var pj=document.getElementById('pjs'),ch=document.getElementById('chips'),L=[],ci=0,cp=0,lb=document.getElementById('lb'),li=lb.querySelector('img');
+P.forEach(function(p,i){
+ var id='p-'+p.id;ch.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+p.short+'</a>');
+ var s=document.createElement('section');s.className='pj';s.id=id;
+ s.innerHTML='<div class="ph2 rv"><div><span class="eb">'+(i+1<10?'0':'')+(i+1)+' · '+p.cat+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+(p.pdf?'<a class="pdf" href="'+p.pdf+'" target="_blank" rel="noopener">Ver PDF del proyecto ›</a>':'')+'</div><span class="tl">'+p.tools+'</span></div><div class="gl"></div>';
+ var g=s.querySelector('.gl');g.style.columnCount=Math.min(p.imgs.length,3);if(p.imgs.length===2)g.style.columnCount=2;
+ p.imgs.forEach(function(m,k){var f=document.createElement('figure');f.className='rv';f.innerHTML='<img loading="lazy" width="'+m[1]+'" height="'+m[2]+'" alt="'+p.name+' – imagen '+(k+1)+' de '+p.imgs.length+'" src="'+m[0]+'">';f.onclick=function(){op(i,k)};g.appendChild(f)});
+ pj.appendChild(s)});
+function op(i,k){cp=i;ci=k;sh();lb.classList.add('on')}
+function sh(){li.src=P[cp].imgs[ci][0]}
+function st(d){var n=P[cp].imgs.length;ci=(ci+d+n)%n;sh()}
+function cl(){lb.classList.remove('on')}
+document.getElementById('lx').onclick=function(e){e.stopPropagation();cl()};
+document.getElementById('lp').onclick=function(e){e.stopPropagation();st(-1)};
+document.getElementById('ln').onclick=function(e){e.stopPropagation();st(1)};
+lb.onclick=cl;
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')cl();if(e.key==='ArrowLeft')st(-1);if(e.key==='ArrowRight')st(1)});
+var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{threshold:.08}):null;
+document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('v')});
+var nl=document.querySelectorAll('.nl a'),cc=ch.querySelectorAll('a');
+function spy(){var y=innerHeight*.4,cur='datos',pc=null;
+ ['datos','proyectos','hobbies','contacto'].forEach(function(id){if(document.getElementById(id).getBoundingClientRect().top<=y)cur=id});
+ var pe=pj.getBoundingClientRect();if(pe.top<=y&&pe.bottom>y)cur='proyectos';
+ P.forEach(function(p,i){if(document.getElementById('p-'+p.id).getBoundingClientRect().top<=y&&pe.bottom>y)pc=i});
+ nl.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
+ cc.forEach(function(a,i){a.classList.toggle('on',i===pc)});
+ ch.style.display=(pe.top<innerHeight*.9&&pe.bottom>120)?'flex':'none';
+ if(pc!==null&&cc[pc]&&ch.scrollWidth>ch.clientWidth){var a=cc[pc];ch.scrollLeft=a.offsetLeft-ch.clientWidth/2+a.offsetWidth/2}}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);setTimeout(spy,100);
+/* Animación p5.js: patrón de la semilla de la vida que florece con el cursor */
+new p5(function(p){
+ var host=document.getElementById('fx'),hero=host.parentNode,pts=[],rip=[],R0=46,sx=-999,sy=-999,moved=-9999,cs,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+ function cols(){cs={line:p.color(css('--line')),sun:p.color(css('--sun')),red:p.color(css('--red'))}}
+ function grid(){pts=[];var w=p.width,h=p.height,dx=R0,dy=R0*.866,r=0;for(var y=-dy;y<h+dy;y+=dy,r++)for(var x=-dx+(r%2?dx/2:0);x<w+dx;x+=dx)pts.push({x:x,y:y,ph:p.random(6.28)})}
+ p.setup=function(){p.pixelDensity(Math.min(2,window.devicePixelRatio||1));p.createCanvas(host.clientWidth,host.clientHeight).parent(host);cols();grid();sx=p.width*.7;sy=p.height*.4;if(rm)p.noLoop()};
+ p.windowResized=function(){p.resizeCanvas(host.clientWidth,host.clientHeight);grid()};
+ hero.addEventListener('pointermove',function(){moved=p.millis()});
+ hero.addEventListener('pointerdown',function(e){if(e.target.closest('a,button,img'))return;var b=host.getBoundingClientRect();rip.push({x:e.clientX-b.left,y:e.clientY-b.top,t:p.millis()});if(rm)p.redraw()});
+ new IntersectionObserver(function(es){if(rm)return;es[0].isIntersecting?p.loop():p.noLoop()}).observe(host);
+ p.draw=function(){
+  if(p.frameCount%45===1)cols();
+  p.clear();var t=p.millis()/1000,tx,ty;
+  if(p.millis()-moved<2500){tx=p.mouseX;ty=p.mouseY}else{tx=p.width*(.5+.32*Math.sin(t*.45));ty=p.height*(.45+.3*Math.sin(t*.31+1))}
+  sx+=(tx-sx)*.07;sy+=(ty-sy)*.07;p.noFill();
+  for(var i=0;i<pts.length;i++){var q=pts[i],d=Math.hypot(q.x-sx,q.y-sy),k=Math.exp(-Math.pow(d/170,2));
+   var r=R0*(.62+.6*k+.04*Math.sin(t*1.4+q.ph));
+   p.stroke(p.lerpColor(cs.line,cs.sun,Math.min(1,k*1.4)));p.strokeWeight(1+1.4*k);p.circle(q.x,q.y,r*2)}
+  for(var j=rip.length-1;j>=0;j--){var a=(p.millis()-rip[j].t)/1600;if(a>1){rip.splice(j,1);continue}
+   var c=p.color(cs.red);c.setAlpha(190*(1-a));p.stroke(c);p.strokeWeight(2);p.circle(rip[j].x,rip[j].y,40+a*380);
+   var c2=p.color(cs.sun);c2.setAlpha(170*(1-a));p.stroke(c2);p.circle(rip[j].x,rip[j].y,20+a*250)}
+ }
+});
+var r=document.documentElement;try{var s=localStorage.getItem('th');if(s)r.setAttribute('data-theme',s)}catch(e){}
+document.getElementById('tg').onclick=function(){var d=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme:dark)').matches;var n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('th',n)}catch(e){}};
+document.getElementById('cf').onsubmit=function(e){e.preventDefault();var f=e.target;location.href='mailto:marlonelwey10@gmail.com?subject='+encodeURIComponent('Contacto desde tu portafolio – '+f.n.value)+'&body='+encodeURIComponent(f.m.value+'\n\n'+f.n.value+' ('+f.e.value+')')};
+</script>
+</body>
+</html>
